@@ -21,7 +21,7 @@ repos:
   - repo: local
     hooks:
       - id: no-data-files
-        name: No data files outside examples/ (see data/README.md)
+        name: No data files outside examples/ 
         language: fail
         entry: Data files belong outside git; put a synthetic sample in examples/ instead
         files: '\.(csv|tsv|xlsx?|parquet|feather|h5|hdf5|mat|npy|npz|pkl|pickle|edf|bdf|fif|set|vhdr|eeg|xdf|nii|nii\.gz|dcm|mp4|mov|avi|mkv|wav|mp3|flac|m4a)$'
