@@ -1,28 +1,3 @@
-.DS_Store
-._*
-.Rhistory
-.RData
-.Ruserdata
-__pycache__/
-*.pyc
-*.pyo
-*.nbc
-*.nbi
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.ipynb_checkpoints/
-.venv/
-venv/
-
-# Local credentials and machine-specific settings
-.env
-.env.*
-*.pem
-*.key
-.aws/
-.ssh/
-
 # Clinical data, EEG, source models, and generated numerical results
 *.csv
 *.tsv
@@ -50,16 +25,52 @@ venv/
 *.pkl
 *.pickle
 *.log
+
+# Data and generated analysis directories
 /data/
 /material/
 /results/
 /outputs/
 /main_analysis/
 /runtime_cache/
-
-# Generated analysis directories and processing summaries
 /derivatives/
 /eeg/
 /prepared/
 /sensor/
 /source/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.nbc
+*.nbi
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# R
+.Rhistory
+.RData
+.Ruserdata
+
+# Local credentials and machine-specific settings
+.env
+.env.*
+*.pem
+*.key
+.aws/
+.ssh/
+
+# OS / editors
+.DS_Store
+._*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Dashboard data
+dashboard/**/data/
