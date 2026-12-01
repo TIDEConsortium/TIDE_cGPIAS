@@ -68,34 +68,15 @@ Use a new output directory for each phase. All example paths are placeholders.
 
 ### 00 — EEG preparation
 
-All six sites use the same input layout:
+The input directory structure is:
 
-```text
 input_epochs/<site>/Epochs/<subject>/epochs-gpias.fif
-```
 
-Site folders are `2_dublin`, `3_ghent`, `4_Illinois`, `5_regensburg`,
-`6_tuebingen`, and `7_zuerich`. Subject folders use unique numeric identifiers
-matching `study_id` in the clinical master file.
-
-```bash
 python 00_prepare_evokeds.py \
   --data-root /path/to/input_epochs \
   --output /path/to/results/eeg
-```
 
-This phase prepares the 64-channel target layout, applies average referencing,
-and computes condition averages. Outputs include:
-
-```text
-eeg/<site>/interpolated_epochs_avgref/<subject>/epochs-gpias-interp-avgref.fif
-eeg/<site>/evokeds/<subject>/evoked-gpias-interp-avgref.fif
-eeg/Evokeds/<subject>/evoked-gpias-interp-avgref.fif
-```
-
-The combined collection includes all prepared participants. Clinical and
-cohort selection occurs in phase 01. Use `--sites 2_dublin` to select a site or
-`--skip-collection` to save site-level outputs only.
+This phase interpolates EEG data to a common 64-channel layout, applies average referencing, and computes condition-specific evoked responses. The combined Evokeds/ directory is used for subsequent analyses.
 
 ### 01 — Clinical preparation and cohorts
 
