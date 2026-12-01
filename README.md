@@ -70,13 +70,20 @@ Use a new output directory for each phase. All example paths are placeholders.
 
 The input directory structure is:
 
+```text
 input_epochs/<site>/Epochs/<subject>/epochs-gpias.fif
+```
 
+```bash
 python 00_prepare_evokeds.py \
   --data-root /path/to/input_epochs \
   --output /path/to/results/eeg
+```
 
-This phase interpolates EEG data to a common 64-channel layout, applies average referencing, and computes condition-specific evoked responses. The combined Evokeds/ directory is used for subsequent analyses.
+This phase interpolates EEG data to a common 64-channel layout,
+applies average referencing, and computes condition-specific
+evoked responses. The combined `Evokeds/` directory is used
+for subsequent analyses.
 
 ### 01 — Clinical preparation and cohorts
 
